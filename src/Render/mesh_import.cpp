@@ -19,7 +19,7 @@ struct TupleHash
 
 // MAIN //
 
-void Mesh_Import::SetMeshData(const char* file, Mesh_Import::MeshData& mesh_data)
+void Mesh_Import::set_mesh_data(const char* file, Mesh_Data& mesh_data)
 {
     // RESET CURRENT MESH_DATA //
 
@@ -72,15 +72,15 @@ void Mesh_Import::SetMeshData(const char* file, Mesh_Import::MeshData& mesh_data
                     tinyobj::real_t uv_x = attrib.texcoords[2 * idx.texcoord_index + 0];
                     tinyobj::real_t uv_y = attrib.texcoords[2 * idx.texcoord_index + 1];
 
-                    Vertex_Data_Type vertice = 
+                    Vertex_Data data =
                     {
                         {vx, vy, vz},
-                        {uv_x, uv_y},
+                        {uv_x, uv_y}
                     };
 
-                    unsigned int newIndex = static_cast<unsigned int>(mesh_data.vertices.size());
+                    uint32_t newIndex = static_cast<uint32_t>(mesh_data.vertices.size());
                     uniqueVertices[key] = newIndex;
-                    mesh_data.vertices.push_back(vertice);
+                    mesh_data.vertices.push_back(data);
                 }
 
                 mesh_data.indices.push_back(uniqueVertices[key]);

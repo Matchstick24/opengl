@@ -14,10 +14,24 @@
 namespace Math
 {
 
-glm::vec3 GetForwardVector(glm::mat4 transform);
-glm::vec3 GetUpVector(glm::mat4 transform);
-glm::vec3 GetRightVector(glm::mat4 transform);
+inline glm::vec3 GetForwardVector(glm::mat4 transform)
+{
+    return glm::normalize(-glm::vec3(transform[2]));
+}
 
-glm::vec3 GetPosition(glm::mat4 transform);
+inline glm::vec3 GetUpVector(glm::mat4 transform)
+{
+    return glm::normalize(glm::vec3(transform[1]));
+}
+
+inline glm::vec3 GetRightVector(glm::mat4 transform)
+{
+    return glm::normalize(glm::vec3(transform[0]));
+}
+
+inline glm::vec3 GetPosition(glm::mat4 transform)
+{
+    return glm::vec3(transform[3]);
+}
 
 };

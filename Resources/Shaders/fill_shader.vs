@@ -1,12 +1,12 @@
 #version 460 core
 
 layout(location = 0) in vec3 aPos;
-//layout(location = 1) in vec3 aUV;
+layout(location = 1) in vec2 aUV;
 
 struct InstanceData 
 {
     mat4 transform;
-    vec4 colour;
+    vec3 colour;
 };
 
 layout(std430, binding = 0) buffer InstanceBuffer 
@@ -17,7 +17,7 @@ layout(std430, binding = 0) buffer InstanceBuffer
 uniform mat4 view;
 uniform mat4 projection;
 
-flat out vec4 colour;
+flat out vec3 colour;
 
 void main()
 {

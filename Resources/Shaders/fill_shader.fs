@@ -1,9 +1,9 @@
 #version 460 core
 
 out vec4 FragColor;
-flat in vec4 colour;
+flat in vec3 colour;
 
 void main()
 {
-    FragColor = colour;
+    FragColor = vec4(colour, 1.0);
 }
